@@ -4,8 +4,10 @@ import { Button } from '@/components/Button'
 import { contactOffice as d } from '@/content/contact'
 import { SectionHead } from '@/sections/kemitraan/SectionHead'
 import { OfficeMap } from './OfficeMap'
+import { GeoMap } from '@/components/map/GeoMap'
+import { officeMap } from '@/content/geo'
 
-/** Kantor pemasaran: peta SVG, rincian kontak, tautan Google Maps, dan foto kantor. */
+/** Kantor pemasaran: peta Leaflet, rincian kontak, tautan Google Maps, dan foto kantor. */
 export function KontakOffice() {
   return (
     <Section tone="light" className="wrap pt-24 lg:pt-44">
@@ -13,7 +15,7 @@ export function KontakOffice() {
       <div data-rv className="mt-14 grid grid-cols-1 items-start gap-10 lg:mt-[72px] lg:grid-cols-2">
         <div className="clip relative aspect-[4/3] bg-map">
           <div className="zm absolute inset-0">
-            <OfficeMap label={d.mapLabel} />
+            <GeoMap config={officeMap} fallback={<OfficeMap label={d.mapLabel} />} />
           </div>
         </div>
         <div>

@@ -1,0 +1,19 @@
+{
+  "_note": "Koordinat ilustrasi untuk proyek fiktif (dekat pusat kelurahan masing-masing, dari OSM Nominatim). Tujuan publik memakai koordinat asli OSM.",
+  "projects": {
+    "graha-kenari": [-7.0585, 110.4462],
+    "taman-sembada": [-7.1262, 110.4071],
+    "swarna-hills": [-7.0561, 110.3138],
+    "bukit-laras": [-7.0668, 110.4159],
+    "graha-asri": [-7.0941, 110.4122]
+  },
+  "office": [-7.0553, 110.4224],
+  "kenariPlaces": {
+    "Gerbang tol Tembalang": [-7.04969, 110.4335],
+    "Universitas Diponegoro": [-7.04837, 110.44011],
+    "RS Nasional Diponegoro": [-7.04759, 110.44362],
+    "Pusat perbelanjaan terdekat": [-7.06564, 110.41209],
+    "Simpang Lima": [-6.98932, 110.42358],
+    "Bandara Ahmad Yani": [-6.9727, 110.3761]
+  }
+}

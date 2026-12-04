@@ -1,0 +1,399 @@
+/* Gaya Leaflet hitam putih untuk Graha: tanpa radius, Inter Tight, kontrol kotak. */
+
+/* Ukuran peta jadi acuan container query popup. */
+.gm {
+  container-type: size;
+  container-name: gm;
+}
+
+.gm .leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-map);
+  outline-offset: -2px;
+}
+.gm .leaflet-container a {
+  color: inherit;
+}
+
+/* Basemap OSM dibuat hitam putih dan terang supaya layer GIS hitam menonjol. */
+.gm .gm-tiles {
+  filter: grayscale(1) contrast(0.7) brightness(1.2);
+  opacity: 0.6;
+}
+
+/* Kontrol zoom dan layer */
+.gm .leaflet-bar,
+.gm .leaflet-control-layers {
+  border: 1px solid var(--color-ink) !important;
+  border-radius: 0;
+  box-shadow: none;
+}
+.gm .leaflet-bar a {
+  width: 36px;
+  height: 36px;
+  line-height: 34px;
+  border-radius: 0 !important;
+  border-bottom-color: var(--color-line);
+  color: var(--color-ink);
+  font: 400 20px/34px var(--font-sans);
+}
+.gm .leaflet-bar a:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.gm .leaflet-control-layers {
+  background: var(--color-paper);
+  font-size: 14px;
+}
+.gm .leaflet-control-layers-toggle {
+  width: 36px;
+  height: 36px;
+  background-size: 18px;
+}
+.gm .leaflet-control-layers-expanded {
+  padding: 10px 14px;
+}
+.gm .leaflet-control-layers label {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+.gm .leaflet-control-layers-selector {
+  accent-color: var(--color-ink);
+  margin-right: 8px;
+}
+
+/* Skala dan atribusi */
+.gm .leaflet-control-scale-line {
+  border: 1px solid var(--color-ink);
+  border-top: 0;
+  background: rgb(255 255 255 / 0.8);
+  font: 400 11px var(--font-mono);
+  color: var(--color-ink);
+}
+.gm .leaflet-control-attribution {
+  background: rgb(255 255 255 / 0.85);
+  font-size: 10px;
+  color: var(--color-muted);
+}
+
+/* Pin */
+.gm-marker {
+  background: none;
+  border: 0;
+}
+.gm-pin {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--color-ink);
+  transition: transform 0.4s var(--ease-out);
+}
+.gm-marker:hover .gm-pin,
+.gm-marker:focus-visible .gm-pin,
+.gm-marker.is-active .gm-pin {
+  transform: scale(1.3);
+}
+.gm-pin--solid,
+.gm-pin--site {
+  background: var(--color-ink);
+}
+.gm-pin--outline {
+  background: var(--color-paper);
+}
+.gm-pin--solid::after,
+.gm-pin--site::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--color-ink);
+  animation: ping 2.4s var(--ease-out) infinite;
+}
+.gm-pin--site {
+  outline: 3px solid var(--color-paper);
+}
+.gm-pin--place {
+  display: grid;
+  place-items: center;
+  background: var(--color-paper);
+  font: 400 11px var(--font-mono);
+  color: var(--color-ink);
+}
+.gm-marker.is-active .gm-pin--place {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Label permanen pin (mirip mockup: kotak putih, nomor mono) */
+.gm .gm-label {
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--color-paper);
+  font-size: 13px;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.gm .gm-label::before {
+  display: none;
+}
+.gm-label__no {
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+}
+@media (max-width: 767px) {
+  .gm .gm-label {
+    display: none;
+  }
+}
+
+/* Tooltip rute dan kawasan */
+.gm .gm-tip {
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 13px;
+}
+.gm .gm-tip::before {
+  display: none;
+}
+
+/* Label cincin radius */
+.gm-ring-label span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 6px;
+  background: var(--color-map);
+  font: 400 11px var(--font-mono);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* Popup: kartu proyek mini, sudut tajam, border 1 px, tanpa bayangan dan tanpa panah. */
+.gm .gm-popup {
+  margin-bottom: 14px;
+}
+.gm .gm-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  animation: gm-pop 0.6s var(--ease-out) both;
+}
+.gm .gm-popup .leaflet-popup-content {
+  margin: 0;
+  width: 288px !important;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.gm .gm-popup .leaflet-popup-tip-container {
+  display: none;
+}
+.gm .gm-popup a.leaflet-popup-close-button {
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--color-paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%230A0A0A' stroke-width='1.5'%3E%3Cpath d='m6 6 10 10M16 6 6 16'/%3E%3C/svg%3E")
+    center / 18px no-repeat;
+  font-size: 0;
+  color: transparent;
+  transition: background-color 0.3s;
+}
+.gm .gm-popup a.leaflet-popup-close-button:hover {
+  background-color: var(--color-surface);
+}
+.gm .gm-popup:has(.gm-card--plain) a.leaflet-popup-close-button {
+  top: 6px;
+  right: 6px;
+}
+
+.gm-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-placeholder);
+}
+.gm-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: gm-zoom 1.2s var(--ease-out) both;
+}
+.gm-card__chips {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.gm-chip {
+  padding: 6px 8px;
+  background: var(--color-paper);
+  font: 400 11px/1.2 var(--font-mono);
+  color: var(--color-ink);
+}
+.gm-chip--dark {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.gm-card__body {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 18px;
+}
+.gm-card--plain .gm-card__body {
+  padding-right: 48px;
+}
+.gm-card__meta {
+  margin-bottom: 8px;
+  font: 400 12px var(--font-mono);
+  color: var(--color-muted);
+}
+.gm-card__title {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.gm-card__loc {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.gm-card__facts {
+  margin: 14px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 12px;
+}
+.gm-card--plain .gm-card__facts {
+  margin-right: -30px;
+}
+.gm-card__facts dt {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.gm-card__facts dd {
+  margin: 3px 0 0;
+  font-size: 14px;
+}
+.gm .gm-popup a.gm-card__cta {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 0 16px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 15px;
+}
+.gm .gm-popup a.gm-card__cta:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.gm-card__chips--inline {
+  display: none;
+}
+
+/* Peta pendek: foto popup menipis. */
+@container gm (max-height: 600px) {
+  .gm-card__media {
+    aspect-ratio: 16 / 7;
+  }
+  .gm-card__body {
+    padding: 14px 16px 16px;
+  }
+  .gm-card__facts {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .gm .gm-popup a.gm-card__cta {
+    margin-top: 12px;
+    min-height: 44px;
+  }
+}
+
+/* Peta pendek: kontrol disembunyikan selama popup terbuka. */
+@container gm (max-height: 600px) {
+  .gm-has-popup .leaflet-control-container {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.leaflet-control-container {
+  transition: opacity 0.3s;
+}
+
+/* Peta sangat pendek (mobile): tanpa foto, chip pindah ke badan kartu. */
+@container gm (max-height: 420px) {
+  .gm-card__media {
+    display: none;
+  }
+  .gm-card__chips--inline {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 0 40px 10px 0;
+  }
+  .gm-card__chips--inline .gm-chip:not(.gm-chip--dark) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .gm .gm-popup a.leaflet-popup-close-button {
+    top: 6px;
+    right: 6px;
+  }
+  .gm-card__facts {
+    display: none;
+  }
+  .gm .gm-popup .leaflet-popup-content {
+    width: 240px !important;
+  }
+}
+
+@keyframes gm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gm-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-pin::after {
+    display: none;
+  }
+}

@@ -8,6 +8,7 @@ Tema company profile untuk developer perumahan kecil sampai menengah, bagian dar
 - Tailwind CSS 4 (token desain di blok `@theme` pada `src/app/globals.css`)
 - Font self-host di `src/fonts` (Inter Tight dan JetBrains Mono, lisensi OFL)
 - Lenis untuk smooth scroll (hanya desktop, mati saat reduced motion)
+- Leaflet untuk peta interaktif dengan layer GIS (data OpenStreetMap)
 - Vitest untuk uji unit fungsi di `src/lib` dan data siteplan
 - Tanpa backend, database, CMS, atau analitik. Semua form dirakit di browser lalu dibuka di WhatsApp.
 
@@ -22,6 +23,7 @@ pnpm test       # uji unit (WhatsApp, KPR, siteplan)
 pnpm typecheck
 pnpm lint
 pnpm icons      # buat ulang favicon dari logo
+pnpm geo        # ambil ulang data GIS ke public/geo (butuh internet)
 ```
 
 ## Halaman
@@ -57,6 +59,24 @@ Proyek yang punya data `detail` otomatis mendapat halaman `/proyek/<slug>`. Proy
 **Siteplan**: setiap kavling ditulis eksplisit di `kenari.ts` (kode, tipe, status `Tersedia`, `Dipesan`, atau `Terjual`). Legenda dan jumlah dihitung dari data.
 
 **Simulasi KPR**: bunga ilustrasi 7,5% per tahun di `src/lib/kpr.ts` (`KPR_RATE`).
+
+## Peta (Leaflet dan GIS)
+
+Tiga peta interaktif: sebaran proyek (`/proyek`), lokasi dan akses Graha Kenari (detail), dan kantor pemasaran (`/kontak`). Komponennya `src/components/map/GeoMap.tsx`, konfigurasinya `src/content/geo.ts`.
+
+| Layer | Sumber | File |
+| --- | --- | --- |
+| Basemap | Tile OpenStreetMap, dibuat hitam putih dengan filter CSS | (online) |
+| Batas Kota Semarang dan Kab. Semarang, jaringan jalan tol | OSM Nominatim dan Overpass | `public/geo/semarang.json` |
+| Rute jalan Graha Kenari ke 6 tujuan | OSRM | `public/geo/kenari-routes.json` |
+| Pin proyek, kantor, dan tujuan | Koordinat di `src/content/geo-points.json` | |
+| Poligon kawasan dan cincin radius | `src/content/geo.ts` | |
+
+- Leaflet baru dimuat saat peta mendekati layar, jadi tidak membebani halaman. Sebelum itu (dan saat JavaScript mati) tampil ilustrasi SVG.
+- Hover atau fokus pada daftar tujuan di halaman detail menyorot rutenya di peta. Pin proyek membuka popup dengan foto dan tautan.
+- Zoom dengan scroll aktif setelah peta diklik. Di layar sentuh peta tidak bisa digeser dengan satu jari agar halaman tetap bisa digulir; zoom lewat tombol atau pinch.
+- Koordinat proyek adalah ilustrasi (proyek fiktif). Untuk klien asli, ganti `geo-points.json` lalu jalankan `pnpm geo` untuk membuat ulang rute.
+- Tile OSM gratis untuk trafik rendah dengan atribusi (kebijakan tile.openstreetmap.org). Untuk trafik tinggi, ganti `TILE` di `GeoMap.tsx` ke penyedia tile berbayar atau self-host.
 
 **Domain**: ganti `site.url` setelah nomor tema ditentukan. Sitemap, canonical, dan JSON-LD ikut berubah.
 
