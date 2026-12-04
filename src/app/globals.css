@@ -1,0 +1,413 @@
+@import 'tailwindcss';
+
+/* ---------- Design token Graha (PRD bagian 6) ---------- */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-paper: #ffffff;
+  --color-surface: #f3f4f5;
+  --color-line: #e4e4e6;
+  --color-line-strong: #d4d5d8;
+  --color-muted: #6b6e73;
+  --color-body: #3d3f43;
+  --color-dark-2: #26282c;
+  --color-dark-3: #3a3d42;
+  --color-dark-muted: #9a9da2;
+  --color-dark-soft: #b5b7bb;
+  --color-dark-body: #d0d1d4;
+  --color-booked: #b5b7bb;
+  --color-placeholder: #d9dbde;
+  --color-map: #ecedef;
+  --color-logo: #0a0a0a;
+  --color-logo-light: #ffffff;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-clip: cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* ---------- Dasar (di layer base agar kelas utilitas tetap menang) ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    interpolate-size: allow-keywords;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  [id] {
+    scroll-margin-top: 96px;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+}
+
+/* ---------- Utilitas layout dan tipografi ---------- */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 20px;
+  @media (min-width: 768px) {
+    padding-inline: 40px;
+  }
+}
+@utility section-y {
+  padding-block: 96px;
+  @media (min-width: 1024px) {
+    padding-block: 160px;
+  }
+}
+@utility t-display {
+  font-size: clamp(64px, 11vw, 168px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  font-weight: 400;
+}
+@utility t-display-xl {
+  font-size: clamp(72px, 14vw, 208px);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  font-weight: 400;
+}
+@utility t-h2 {
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  font-weight: 400;
+}
+@utility t-h2-sm {
+  font-size: clamp(44px, 6vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-weight: 400;
+}
+@utility t-statement {
+  font-size: clamp(28px, 3.6vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+@utility t-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+/* Logo All Fill Dev: mask PNG, warna mengikuti currentColor. */
+.afd-logo-mark {
+  display: block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: url('/brand/allfilldev-logo.webp') center / contain no-repeat;
+  mask: url('/brand/allfilldev-logo.webp') center / contain no-repeat;
+}
+
+/* ---------- Motion system (PRD bagian 5) ----------
+ * Elemen pemicu memakai atribut `data-rv`. RevealObserver menambah `data-in` saat masuk layar (sekali).
+ * Kelas penyembunyi hanya berlaku saat <html> punya kelas `armed`, yang dipasang setelah JS jalan
+ * dan tidak dipasang saat prefers-reduced-motion. Jadi konten tetap terlihat bila JS gagal.
+ * Kelas efek (.rv, .mask, .clip, .grow, ...) boleh dipasang di elemen pemicu itu sendiri atau di turunannya.
+ * Jangan menyarangkan [data-rv] di dalam [data-rv] lain.
+ */
+@layer components {
+  .rv {
+    transition:
+      opacity 1s var(--ease-out),
+      transform 1.1s var(--ease-out);
+  }
+  .armed .rv:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  /* Mask per baris (.ln) atau per kata (.wd). */
+  .ln {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+  .wd {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    margin-right: 0.22em;
+    padding-bottom: 0.06em;
+  }
+  .ln > span,
+  .wd > span {
+    display: inline-block;
+    transition: transform 1.25s var(--ease-expo);
+  }
+  .armed .mask:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) :is(.ln, .wd) > span {
+    transform: translateY(112%);
+  }
+
+  /* Animasi saat halaman dimuat (hero halaman dalam). Berjalan tanpa JS. */
+  .ln-a > span {
+    animation: ln-up 1.4s var(--ease-expo) both;
+  }
+  .up {
+    animation: up 1.1s var(--ease-out) both;
+  }
+
+  /* Clip foto dari bawah ke atas, foto zoom 1,2 ke 1. */
+  .clip {
+    overflow: hidden;
+    transition: clip-path 1.4s var(--ease-clip);
+  }
+  .zm {
+    transition: transform 1.8s var(--ease-out);
+  }
+  .armed .clip:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) {
+    clip-path: inset(100% 0 0 0);
+  }
+  .armed .clip:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) .zm {
+    transform: scale(1.2);
+  }
+  .hz:hover .zm {
+    transform: scale(1.04);
+    transition-duration: 1s;
+  }
+
+  /* Garis tergambar. */
+  .bar {
+    transform-origin: left;
+    transition: transform 1.8s var(--ease-out) 0.3s;
+  }
+  .armed .grow:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) .bar {
+    transform: scaleX(0);
+  }
+
+  /* Muncul dengan skala (kavling siteplan). */
+  .kv {
+    transition:
+      opacity 0.5s var(--ease-out),
+      transform 0.5s var(--ease-out);
+  }
+  .armed .kvs:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) .kv {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  /* Hover tombol dan tautan. */
+  .btn svg {
+    transition: transform 0.45s var(--ease-out);
+  }
+  .btn:hover svg {
+    transform: translateX(5px);
+  }
+  .nl {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.5s var(--ease-out);
+  }
+  .nl:hover,
+  .nl[aria-current='page'],
+  .nl.act {
+    background-size: 100% 1px;
+  }
+
+  /* Field form bergaris bawah yang tergambar saat fokus. */
+  .fld {
+    background: linear-gradient(var(--color-ink), var(--color-ink)) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.6s var(--ease-out);
+  }
+  .fld:focus {
+    outline: none;
+    background-size: 100% 1px;
+  }
+  .fld:focus-visible {
+    outline: none;
+  }
+
+  /* Accordion dan panel yang membuka dengan tinggi (grid rows, bukan height). */
+  .acc {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ease-out);
+  }
+  .acc.open {
+    grid-template-rows: 1fr;
+  }
+  .acc > div {
+    overflow: hidden;
+  }
+  .pl {
+    transition: transform 0.5s var(--ease-out);
+  }
+  .open-q .pl {
+    transform: rotate(45deg);
+  }
+
+  /* Fade antar slide atau panel. */
+  .fx {
+    transition:
+      opacity 0.8s var(--ease-out),
+      visibility 0.8s;
+  }
+  .fx:not(.on) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* Parallax foto dengan scroll-driven animation. Browser tanpa dukungan: foto diam. */
+  .plx {
+    transform: scale(1.12);
+  }
+  @supports (animation-timeline: view()) {
+    .plx {
+      animation: plx linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+
+  /* Segmen progres slider. */
+  .sg {
+    display: block;
+    height: 2px;
+    transform-origin: left;
+  }
+
+  /* Pin peta berdenyut. */
+  .pin {
+    position: relative;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .pinw:hover .pin,
+  .pinw:focus-visible .pin {
+    transform: scale(1.25);
+  }
+  .pin::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--color-ink);
+    animation: ping 2.4s var(--ease-out) infinite;
+  }
+  .pinw {
+    transition:
+      opacity 0.8s var(--ease-out),
+      transform 0.8s var(--ease-out);
+  }
+  .armed .pins:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) .pinw {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+
+  /* Bilah horizontal tanpa scrollbar (subnav, strip tile mobile). */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@keyframes ln-up {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes plx {
+  from {
+    transform: translateY(-6%) scale(1.14);
+  }
+  to {
+    transform: translateY(6%) scale(1.14);
+  }
+}
+@keyframes seg {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@keyframes wa-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.25, 1.6);
+    opacity: 0;
+  }
+}
+.wa-ring {
+  animation: wa-ring 1.8s ease-out infinite;
+}
+
+/* Reduced motion: semua animasi dan transisi mati, konten langsung terlihat (kelas armed tidak dipasang). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .plx {
+    transform: none;
+  }
+}

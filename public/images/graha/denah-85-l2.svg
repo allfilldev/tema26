@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="t">
+<title id="t">Denah lantai 2 Kenari 85</title>
+<rect width="400" height="400" fill="#F3F4F5"/>
+<g fill="none" stroke-linecap="square">
+<rect x="123" y="22" width="154" height="330" stroke="#B5B7BB" stroke-width="0.75" stroke-dasharray="4 3"/>
+<rect x="123" y="231" width="154" height="26.4" stroke="#9A9DA2" stroke-width="0.75" stroke-dasharray="2 2"/>
+<rect x="123" y="66" width="77" height="66" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="200" y="66" width="77" height="66" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="123" y="132" width="44" height="44" stroke="#0A0A0A" stroke-width="1"/>
+<line x1="123" y1="138" x2="167" y2="138" stroke="#6B6E73" stroke-width="0.5"/>
+<line x1="123" y1="144" x2="167" y2="144" stroke="#6B6E73" stroke-width="0.5"/>
+<line x1="123" y1="150" x2="167" y2="150" stroke="#6B6E73" stroke-width="0.5"/>
+<line x1="123" y1="156" x2="167" y2="156" stroke="#6B6E73" stroke-width="0.5"/>
+<line x1="123" y1="162" x2="167" y2="162" stroke="#6B6E73" stroke-width="0.5"/>
+<line x1="123" y1="168" x2="167" y2="168" stroke="#6B6E73" stroke-width="0.5"/>
+<line x1="145" y1="172" x2="145" y2="138" stroke="#0A0A0A" stroke-width="0.75"/>
+<path d="M142 142l3 -4 3 4" stroke="#0A0A0A" stroke-width="0.75"/>
+<rect x="167" y="132" width="33" height="44" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="200" y="132" width="77" height="44" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="123" y="176" width="99" height="55" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="222" y="176" width="55" height="55" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="123" y="66" width="154" height="165" stroke="#0A0A0A" stroke-width="2"/>
+</g>
+<g font-family="Inter Tight, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3D3F43" stroke="#F3F4F5" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+<text x="161.5" y="98" font-size="8.5">Kamar 2</text>
+<text x="161.5" y="108" font-size="6.5" fill="#6B6E73">3,5 × 3</text>
+<text x="238.5" y="98" font-size="8.5">Kamar 3</text>
+<text x="238.5" y="108" font-size="6.5" fill="#6B6E73">3,5 × 3</text>
+<text x="145" y="157" font-size="8.5">Tangga</text>
+<text x="183.5" y="157" font-size="8.5">KM</text>
+<text x="238.5" y="153" font-size="8.5">R. santai</text>
+<text x="238.5" y="163" font-size="6.5" fill="#6B6E73">3,5 × 2</text>
+<text x="172.5" y="202.5" font-size="8.5">Kamar utama</text>
+<text x="172.5" y="212.5" font-size="6.5" fill="#6B6E73">4,5 × 2,5</text>
+<text x="249.5" y="202.5" font-size="8.5">KM dalam</text>
+<text x="249.5" y="212.5" font-size="6.5" fill="#6B6E73">2,5 × 2,5</text>
+<text x="200" y="247.2" font-size="8.5">Balkon</text>
+</g>
+<g stroke="#9A9DA2" stroke-width="0.5"><line x1="123" y1="366" x2="277" y2="366"/><line x1="123" y1="363" x2="123" y2="369"/><line x1="277" y1="363" x2="277" y2="369"/>
+<line x1="291" y1="22" x2="291" y2="352"/><line x1="288" y1="22" x2="294" y2="22"/><line x1="288" y1="352" x2="294" y2="352"/></g>
+<g font-family="JetBrains Mono, Menlo, monospace" font-size="7" fill="#6B6E73"><text x="200" y="377" text-anchor="middle">7 m</text><text x="297" y="187" transform="rotate(90 297 187)" text-anchor="middle">15 m</text>
+<text x="200" y="390" text-anchor="middle">DEPAN · JALAN</text></g>
+<g font-family="JetBrains Mono, Menlo, monospace" fill="#3D3F43"><text x="16" y="28" font-size="9">LANTAI 2</text><text x="16" y="40" font-size="7.5" fill="#6B6E73">Kenari 85</text></g>
+<g fill="none" stroke="#0A0A0A" stroke-width="0.75"><circle cx="372" cy="34" r="10"/><path d="M372 26l4 12-4-3-4 3z" fill="#0A0A0A"/></g><text x="372" y="56" font-family="JetBrains Mono, Menlo, monospace" font-size="7" text-anchor="middle" fill="#6B6E73">U</text>
+<g stroke="#0A0A0A" stroke-width="0.75" fill="none"><path d="M16 376v-4h22v4M38 372h22v4M60 372h22v4"/></g><g font-family="JetBrains Mono, Menlo, monospace" font-size="7" fill="#6B6E73" text-anchor="middle"><text x="16" y="388">0</text><text x="38" y="388">1</text><text x="60" y="388">2</text><text x="82" y="388">3</text><text x="94" y="388">m</text></g>
+</svg>

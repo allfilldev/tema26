@@ -1,0 +1,89 @@
+/* Motion khusus Beranda yang tidak ada di sistem global: slide hero, copy hero, tile melayang. */
+
+/* Foto slide: memudar dan zoom pelan. */
+.slide {
+  opacity: 0;
+  transform: scale(1.1);
+  transition:
+    opacity 1.6s ease,
+    transform 8s linear;
+}
+.slideOn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Copy hero per baris: masuk dari bawah, keluar ke atas (kelas .hc di mockup). */
+.copy :global(.ln) > span {
+  transform: translateY(112%);
+  transition: none;
+}
+.copyOn :global(.ln) > span {
+  transform: none;
+  transition: transform 1.2s var(--ease-expo);
+}
+.copyOut :global(.ln) > span {
+  transform: translateY(-112%);
+  transition: transform 0.7s cubic-bezier(0.7, 0, 0.84, 0);
+}
+/* Sebelum hero siap, baris pertama tetap tersembunyi hanya bila `armed` (tanpa JS tetap terlihat). */
+:global(html:not(.armed)) .copyPre :global(.ln) > span {
+  transform: none;
+}
+
+/* Tile melayang 3D. */
+.tile {
+  transition:
+    transform 1s var(--ease-out),
+    scale 0.6s var(--ease-out);
+  animation: flt 8s ease-in-out infinite;
+}
+.tile:hover,
+.tile:focus-visible {
+  scale: 1.08;
+  z-index: 2;
+}
+.cap {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+.tile:hover .cap,
+.tile:focus-visible .cap {
+  opacity: 1;
+  transform: none;
+}
+.cursor {
+  animation: cur 2.4s ease-in-out infinite;
+}
+
+@keyframes flt {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -22px;
+  }
+}
+@keyframes cur {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(16px, -10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy:not(.copyOn):not(.copyPre) {
+    visibility: hidden;
+  }
+  .copy :global(.ln) > span,
+  .slide {
+    transform: none;
+  }
+}
