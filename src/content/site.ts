@@ -4,8 +4,7 @@ export const site = {
   company: 'PT Graha Karya Lestari',
   fullName: 'Graha · PT Graha Karya Lestari',
   tagline: 'Pengembang perumahan subsidi dan menengah di Semarang sejak 2012.',
-  /** Nomor tema menyusul. */
-  url: 'https://temaN.allfilldev.com',
+  url: 'https://tema25.allfilldev.com',
   locale: 'id_ID',
   contact: {
     whatsapp: '62895326422692',
